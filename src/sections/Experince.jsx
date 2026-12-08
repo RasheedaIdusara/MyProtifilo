@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiBookOpen, FiCode, FiArrowUpRight } from "react-icons/fi";
 import { education, practicalExperience } from "../data/journey";
 import { Reveal, SpotlightCard } from "../components/MotionPrimitives";
 
 const Experience = () => {
+  const [showDegreeStatus, setShowDegreeStatus] = useState(false);
   return (
     <section
       id="experience"
@@ -78,18 +80,45 @@ const Experience = () => {
                   />
 
                   <Reveal delay={idx * 0.12}>
-                    <div className="rounded-2xl border border-white/10 bg-[#112329] p-6 transition-colors duration-300 hover:border-teal-400/35">
+                    <div className="relative rounded-2xl border border-white/10 bg-[#112329] p-6 transition-colors duration-300 hover:border-teal-400/35">
                       <span className="text-xs font-semibold uppercase tracking-wider text-teal-400">
                         {item.level}
                       </span>
 
                       <h4 className="mt-3 text-lg font-semibold">
-                        {item.qualification}
+                        {item.certificatePending ? (
+                          <button
+                            type="button"
+                            aria-expanded={showDegreeStatus}
+                            aria-controls="degree-certificate-status"
+                            onClick={() => setShowDegreeStatus((visible) => !visible)}
+                            className="inline-flex cursor-pointer items-center gap-2 text-left hover:text-teal-400 after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline"
+                          >
+                            {item.qualification}
+                            <FiBookOpen size={16} className="text-teal-400" aria-hidden="true" />
+                          </button>
+                        ) : item.qualification}
                       </h4>
 
                       <p className="mt-3 text-sm leading-7 text-gray-400">
                         {item.description}
                       </p>
+                      {item.certificatePending && (
+                        <p id="degree-certificate-status" hidden={!showDegreeStatus} className="mt-4 text-sm font-medium text-teal-400">
+                          Coming soon
+                        </p>
+                      )}
+                      {item.certificateUrl && (
+                        <a
+                          href={item.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${item.qualification} certificate (opens in a new tab)`}
+                          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-teal-400 after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline"
+                        >
+                          View certificate <FiArrowUpRight aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                   </Reveal>
                 </li>
