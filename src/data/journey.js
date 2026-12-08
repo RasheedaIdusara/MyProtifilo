@@ -1,15 +1,5 @@
-// Add the certificate scans as hnd or diploma in src/assets/certificates.
-const certificateFiles = import.meta.glob("../assets/certificates/*.{pdf,png,jpg,jpeg}", {
-  eager: true,
-  import: "default",
-  query: "?url&no-inline",
-});
-
-function certificateUrl(name) {
-  return Object.entries(certificateFiles).find(([path]) =>
-    path.split("/").pop().split(".")[0] === name
-  )?.[1];
-}
+import diplomaPreview from "../assets/certificates/diploma-1.jpg";
+import hndPreview from "../assets/certificates/hnd-1.jpg";
 
 export const education = [
   {
@@ -23,7 +13,7 @@ export const education = [
   {
     id: 2,
     qualification: "Higher National Diploma",
-    certificateUrl: certificateUrl("hnd"),
+    certificateUrl: hndPreview,
     level: "Level 5",
     description:
       "Higher-level studies in software development and computing.",
@@ -31,7 +21,7 @@ export const education = [
   {
     id: 3,
     qualification: "Diploma",
-    certificateUrl: certificateUrl("diploma"),
+    certificateUrl: diplomaPreview,
     level: "Level 4",
     description:
       "Foundational studies in programming and computing.",

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FiBookOpen, FiCode, FiArrowUpRight } from "react-icons/fi";
 import { education, practicalExperience } from "../data/journey";
@@ -6,6 +6,8 @@ import { Reveal, SpotlightCard } from "../components/MotionPrimitives";
 
 const Experience = () => {
   const [showDegreeStatus, setShowDegreeStatus] = useState(false);
+  const [certificate, setCertificate] = useState(null);
+  const preview = useRef(null);
   return (
     <section
       id="experience"
@@ -109,15 +111,18 @@ const Experience = () => {
                         </p>
                       )}
                       {item.certificateUrl && (
-                        <a
-                          href={item.certificateUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`View ${item.qualification} certificate (opens in a new tab)`}
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          onClick={() => {
+                            setCertificate(item);
+                            preview.current.showModal();
+                          }}
+                          aria-label={`View ${item.qualification} certificate`}
                           className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-teal-400 after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline"
                         >
                           View certificate <FiArrowUpRight aria-hidden="true" />
-                        </a>
+                        </button>
                       )}
                     </div>
                   </Reveal>
@@ -191,6 +196,25 @@ const Experience = () => {
           </div>
         </Reveal>
       </div>
+      <dialog
+        ref={preview}
+        aria-labelledby="certificate-heading"
+        onClose={() => setCertificate(null)}
+        onClick={(event) => {
+          if (event.target === preview.current) preview.current.close();
+        }}
+        className="fixed inset-0 m-auto max-h-[92dvh] w-[min(94vw,64rem)] overflow-auto rounded-2xl bg-[#112329] p-0 text-white backdrop:bg-black/80"
+      >
+        <div className="p-4 sm:p-6">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h3 id="certificate-heading" className="text-lg font-semibold">{certificate?.qualification} certificate</h3>
+            <button type="button" onClick={() => preview.current.close()} className="rounded-lg px-3 py-2 text-teal-400">Close</button>
+          </div>
+          {certificate && (
+            <img src={certificate.certificateUrl} alt={`${certificate.qualification} certificate awarded to Rasheeda Idusara`} draggable={false} className="mx-auto max-h-[72dvh] max-w-full object-contain" />
+          )}
+        </div>
+      </dialog>
     </section>
   );
 };
