@@ -213,18 +213,19 @@ const ProjectModal = ({ project, onClose }) => {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3">
-                {project.githubUrl && (
+              <div className="flex flex-wrap items-center gap-3">
+                {project.githubLinks?.map(({ label, url }) => (
                   <a
-                    href={project.githubUrl}
+                    key={url}
+                    href={url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-xs font-medium text-gray-200 transition-colors hover:border-teal-400/50 hover:text-teal-400"
                   >
                     <FiGithub size={15} />
-                    Source Code
+                    {label}
                   </a>
-                )}
+                ))}
 
                 {project.liveUrl && (
                   <a

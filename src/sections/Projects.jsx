@@ -191,21 +191,22 @@ const Projects = () => {
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-3">
-                        {project.githubUrl && (
+                      <div className="flex flex-wrap items-center gap-3">
+                        {project.githubLinks?.map(({ label, url }) => (
                           <motion.a
+                            key={url}
                             whileHover={{ scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            href={project.githubUrl}
+                            href={url}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-gray-200 transition-colors hover:border-teal-400/50 hover:text-teal-400"
                           >
                             <FiGithub size={15} />
-                            Source Code
+                            {label}
                           </motion.a>
-                        )}
+                        ))}
 
                         {project.liveUrl && (
                           <motion.a
