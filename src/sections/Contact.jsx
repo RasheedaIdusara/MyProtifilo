@@ -1,4 +1,5 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiMail,
@@ -14,6 +15,8 @@ import { Reveal, SpotlightCard } from "../components/MotionPrimitives";
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,14 +30,55 @@ const Contact = () => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!contactInfo.email) return;
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${contactInfo.email}?subject=${subject}&body=${body}`;
+    if (isSending) return;
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
+      setStatus({ type: "error", message: "Please fill in all fields." });
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({ type: "error", message: "Contact form is unavailable. Please email me directly." });
+      return;
+    }
+
+    setIsSending(true);
+    setStatus(null);
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name,
+          email,
+          title: `Message from ${name}`,
+          message,
+        },
+        {
+          publicKey,
+          limitRate: { id: "portfolio-contact", throttle: 10000 },
+        }
+      );
+
+      setStatus({ type: "success", message: "Message sent successfully! Thank you for reaching out." });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      setStatus({ type: "error", message: "Unable to send your message. Please try again or email me directly." });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const socialLinks = [
@@ -150,7 +194,7 @@ const Contact = () => {
                   type="submit"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-teal-500 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-400"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-teal-500 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <FiSend
                     size={16}
