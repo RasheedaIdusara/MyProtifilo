@@ -10,6 +10,7 @@ import {
   FiCheck,
   FiSend,
 } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { contactInfo } from "../data/contact";
 import { Reveal, SpotlightCard } from "../components/MotionPrimitives";
 
@@ -84,6 +85,7 @@ const Contact = () => {
   const socialLinks = [
     { name: "GitHub", url: contactInfo.github, icon: FiGithub },
     { name: "LinkedIn", url: contactInfo.linkedin, icon: FiLinkedin },
+    { name: "WhatsApp", url: contactInfo.whatsapp, icon: FaWhatsapp,},
   ];
 
   return (

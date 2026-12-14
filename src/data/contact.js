@@ -1,8 +1,12 @@
+import cv from "../assets/Rasheeda_Idusara_Software_Engineer_Intern_CV.pdf";
+
+
 export const contactInfo = {
-  email: "rasheeda@example.com", 
+  email: "rasheedadusarai590@gmail.com", 
   github: "https://github.com/RasheedaIdusara",
-  linkedin: "https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/", 
-  resumeUrl: "/resume.pdf", 
+  linkedin: "https://www.linkedin.com/in/rasheeda-idusara", 
+  whatsapp: "https://wa.me/94788691081?text=Hello%20Rasheeda",
+  resumeUrl: cv,
   location: "Sri Lanka",
   availability: "Open to Internship Opportunities",
 };

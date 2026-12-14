@@ -6,6 +6,7 @@ import {
   FiArrowUp,
   FiHeart,
 } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { contactInfo } from "../data/contact";
 import { Reveal } from "./MotionPrimitives";
 
@@ -113,6 +114,20 @@ const Footer = () => {
                     className="rounded-xl border border-white/10 bg-white/[0.02] p-3 text-gray-400 transition-colors hover:border-teal-400/40 hover:bg-teal-400/10 hover:text-teal-400"
                   >
                     <FiMail size={20} />
+                  </motion.a>
+                )}
+
+                {contactInfo.whatsapp && (
+                  <motion.a
+                    whileHover={{ y: -3, scale: 1.06 }}
+                    whileTap={{ scale: 0.95 }}
+                    href={contactInfo.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Contact me on WhatsApp"
+                    className="rounded-xl border border-white/10 bg-white/[0.02] p-3 text-gray-400 transition-colors hover:border-green-400/40 hover:bg-green-400/10 hover:text-green-400"
+                  >
+                    <FaWhatsapp size={20} />
                   </motion.a>
                 )}
 

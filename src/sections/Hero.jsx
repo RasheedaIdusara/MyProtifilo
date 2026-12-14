@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import profileImage from "../assets/cinedark.png";
-import { FaGithub, FaLinkedinIn, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import TechStack from "../components/TechStack";
 import { contactInfo } from "../data/contact";
 
@@ -143,6 +143,19 @@ const Hero = () => {
                   className="text-gray-400 transition-colors hover:text-teal-400"
                 >
                   <FaEnvelope size={20} />
+                </motion.a>
+              )}
+
+              {contactInfo.whatsapp && (
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.1 }}
+                  href={contactInfo.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Contact me on WhatsApp"
+                  className="text-gray-400 transition-colors hover:text-green-400"
+                >
+                  <FaWhatsapp size={20} />
                 </motion.a>
               )}
             </motion.div>
