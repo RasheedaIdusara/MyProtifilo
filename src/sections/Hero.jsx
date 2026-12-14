@@ -92,7 +92,7 @@ const Hero = () => {
               {contactInfo.resumeUrl && (
                 <motion.a
                   href={contactInfo.resumeUrl}
-                  download
+                  download="Rasheeda_Idusara_Software_Engineer_Intern_CV.pdf"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   className="rounded-full border border-white/15 px-6 py-3 font-medium text-gray-300 transition-colors hover:border-teal-400/40 hover:text-white"
