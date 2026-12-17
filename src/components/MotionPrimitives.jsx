@@ -1,57 +1,74 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import "./glass.css";
 
-// Smooth Scroll Reveal Wrapper
-export const Reveal = ({ children, delay = 0, y = 28, className = "" }) => {
+export function Reveal({ children, delay = 0, x = 0, y = 28, className = "" }) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      initial={reduceMotion ? false : { opacity: 0, x, y }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
     </motion.div>
   );
-};
+}
 
-// Dark Card with Mouse-Tracking Teal Spotlight Glow
-export const SpotlightCard = ({ children, className = "" }) => {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+export function GlassSection({ as: Element = "section", id, className = "", children }) {
+  const section = useRef(null);
+  const light = useRef(null);
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
+  useEffect(() => {
+    const surface = section.current;
+    const glow = light.current;
+    const enabled = window.matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    let clientX = 0;
+    let clientY = 0;
+
+    function paint() {
+      frame = 0;
+      const bounds = surface.getBoundingClientRect();
+      glow.style.transform = `translate3d(${clientX - bounds.left}px, ${clientY - bounds.top}px, 0)`;
+      glow.style.opacity = "1";
+    }
+
+    function hide() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      glow.style.opacity = "0";
+    }
+
+    function follow(event) {
+      if (event.pointerType !== "mouse" || !enabled.matches) {
+        hide();
+        return;
+      }
+      clientX = event.clientX;
+      clientY = event.clientY;
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+
+    surface.addEventListener("pointermove", follow, { passive: true });
+    surface.addEventListener("pointerleave", hide);
+    window.addEventListener("scroll", hide, { passive: true });
+    enabled.addEventListener("change", hide);
+    return () => {
+      hide();
+      surface.removeEventListener("pointermove", follow);
+      surface.removeEventListener("pointerleave", hide);
+      window.removeEventListener("scroll", hide);
+      enabled.removeEventListener("change", hide);
+    };
+  }, []);
 
   return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      whileHover={{ y: -5 }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      className={`relative overflow-hidden ${className}`}
-    >
-      {/* Cursor Spotlight Overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-300"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(420px circle at ${mousePos.x}px ${mousePos.y}px, rgba(45, 212, 191, 0.13), transparent 75%)`,
-        }}
-      />
+    <Element ref={section} id={id} className={`glass-section ${className}`}>
+      <div ref={light} className="glass-cursor" aria-hidden="true" />
       {children}
-    </motion.div>
+    </Element>
   );
-};
+}

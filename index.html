@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="src/assets/profile.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {
+        // The theme switch still works when browser storage is unavailable.
+      }
+    </script>
     <title>Rasheeda Idusara | Portfolio</title>
   </head>
   <body>

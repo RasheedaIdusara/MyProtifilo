@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import NavBar from "./layouts/NavBar";
 import Hero from "./sections/Hero";
@@ -8,12 +9,25 @@ import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
 
 function App() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "dark");
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    setTheme(next);
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {
+      // Keep the current page usable in browsers that block storage.
+    }
+  }
+
   return (
     <MotionConfig reducedMotion="user">
-    <div className="bg-[#0b141a] text-white selection:bg-teal-500/30 selection:text-teal-200">
-      <NavBar />
+    <div className="bg-background text-foreground selection:bg-primary/30 selection:text-foreground">
+      <NavBar theme={theme} onToggleTheme={toggleTheme} />
       <main>
-        <Hero />
+        <Hero theme={theme} />
         <About />
         <Projects />
         <Experience />

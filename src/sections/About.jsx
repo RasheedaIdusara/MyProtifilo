@@ -1,5 +1,6 @@
+import { FiArrowUpRight } from "react-icons/fi";
 import { FaLaptopCode, FaServer, FaMobileAlt } from "react-icons/fa";
-import { Reveal, SpotlightCard } from "../components/MotionPrimitives";
+import { GlassSection, Reveal } from "../components/MotionPrimitives";
 
 const capabilities = [
   {
@@ -24,32 +25,25 @@ const capabilities = [
 
 const About = () => {
   return (
-    <section
+    <GlassSection
       id="about"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-[#0e1b21] py-24 text-white sm:py-28"
+      className="scroll-mt-20 py-20 sm:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -left-40 -z-10 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl"
-      />
-
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="grid items-end gap-8 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-teal-400">
-                01 / About Me
-              </p>
+              <p className="glass-kicker">About Me</p>
 
               <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
                 More than
                 <br />
-                just <span className="text-teal-400">code.</span>
+                just <span className="text-primary">code.</span>
               </h2>
             </div>
 
-            <div className="space-y-4 text-gray-400">
-              <p className="text-lg leading-relaxed text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
+              <p className="text-lg leading-relaxed text-secondary-foreground">
                 I'm a Software Engineering student with a passion for building
                 reliable, scalable, and user-friendly applications. I enjoy
                 solving complex problems, exploring new technologies, and
@@ -58,15 +52,10 @@ const About = () => {
 
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 font-medium text-teal-400 transition-colors hover:text-teal-300"
+                className="group inline-flex items-center gap-2 font-medium text-primary transition-colors hover:text-primary"
               >
                 Explore My Projects
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                >
-                  ↗
-                </span>
+                <FiArrowUpRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </a>
             </div>
           </div>
@@ -79,25 +68,25 @@ const About = () => {
 
             return (
               <Reveal key={item.title} delay={index * 0.12}>
-                <SpotlightCard className="group h-full rounded-2xl border border-white/10 bg-[#14262c] p-7 transition-colors duration-300 hover:border-teal-400/40 hover:bg-[#18343a]">
-                  <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-teal-400/10 text-teal-400 transition-transform duration-300 group-hover:scale-110">
+                <div className="glass-panel capability-card h-full p-7">
+                  <div className="capability-icon" aria-hidden="true">
                     <Icon size={25} aria-hidden="true" />
                   </div>
 
-                  <h3 className="mb-3 text-lg font-semibold text-white">
+                  <h3 className="mb-3 text-lg font-semibold text-foreground">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm leading-7 text-gray-400">
+                  <p className="text-sm leading-7 text-muted-foreground">
                     {item.description}
                   </p>
-                </SpotlightCard>
+                </div>
               </Reveal>
             );
           })}
         </div>
       </div>
-    </section>
+    </GlassSection>
   );
 };
 
