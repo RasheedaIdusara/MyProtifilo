@@ -1,34 +1,52 @@
 # Rasheeda Idusara | Software Engineering Portfolio
 
-I'm a final-year software engineering student in Sri Lanka. This portfolio brings together four projects that show how I approach mobile development, Java backend services, and object-oriented design. Browse the projects by category, open a card to explore screenshots and implementation highlights, or follow the repository links below to read the code.
+I'm Rasheeda, a software engineering student in Sri Lanka. I built this portfolio to share my mobile, web and desktop projects with people interested in how I work. Each project brings its screenshots, implementation details and source code together in one place.
 
-## Projects
+[Visit my portfolio](https://my-protifilo-iota.vercel.app/) · [GitHub](https://github.com/RasheedaIdusara) · [LinkedIn](https://www.linkedin.com/in/rasheeda-idusara)
 
-| Project | What it does | Source code |
+## Selected projects
+
+| Project | What I built | Source |
 | --- | --- | --- |
-| **Smartify Laptop & Mobile** | An Android shopping app for laptops and phones. Customers can compare RAM and storage variants, see the price update, and select a delivery location on a map. | [Android app](https://github.com/RasheedaIdusara/Smartify-Andriod-Project) · [Backend](https://github.com/RasheedaIdusara/Smartify-Andriod-Project-Backend) |
-| **GlobalTrade** | A multi-module Jakarta EE application for tracking shipments, warehouse inventory, and customs clearance. It uses PostgreSQL for persistence and JMS for asynchronous alerts. | [Repository](https://github.com/RasheedaIdusara/global-trade-supply-chain-management-System) |
-| **SmartCity360** | A JavaFX desktop simulation that applies five design patterns to city services. For example, the Composite pattern models the power grid, and Chain of Responsibility routes citizen complaints. | [Repository](https://github.com/RasheedaIdusara/SmartCity360-Smart-City-System) |
-| **VibeChat** | A React Native and TypeScript messaging app. A Java WebSocket backend delivers messages in real time, while Hibernate and MySQL store chat history. | [Frontend](https://github.com/RasheedaIdusara/VibeChat-frontend) · [Backend](https://github.com/RasheedaIdusara/VibeChat-Backend) |
+| **Smartify Laptop & Mobile** | An Android shopping app with configurable product variants, PayHere payments and Google Maps delivery routing. | [Android app](https://github.com/RasheedaIdusara/Smartify-Andriod-Project) · [Backend](https://github.com/RasheedaIdusara/Smartify-Andriod-Project-Backend) |
+| **GlobalTrade** | A supply chain management system built with Jakarta EE and PostgreSQL. It tracks shipments, inventory and customs clearance across multiple modules. | [Repository](https://github.com/RasheedaIdusara/global-trade-supply-chain-management-System) |
+| **SmartCity360** | A JavaFX desktop simulation that applies design patterns to tasks such as controlling a power grid and routing citizen complaints. | [Repository](https://github.com/RasheedaIdusara/SmartCity360-Smart-City-System) |
+| **VibeChat** | A React Native messaging app that uses a Java WebSocket backend for real-time conversations and Hibernate to store chat history. | [Frontend](https://github.com/RasheedaIdusara/VibeChat-frontend) · [Backend](https://github.com/RasheedaIdusara/VibeChat-Backend) |
 
-## Portfolio implementation
+## Inside the portfolio
 
-The portfolio is a single-page React application built with Vite and styled with Tailwind CSS. Framer Motion handles transitions and respects the visitor's reduced-motion preference. The project cards and detail views share the same entries in `src/data/projects.js`, so each project's screenshots, description, and repository links can be updated in one place.
+- Filter projects by category, open a project and browse its screenshot gallery.
+- Explore my education timeline, preview my Diploma and HND certificates, or download my CV.
+- Switch between light and dark themes. The home portrait changes with the theme, and the site remembers the selection.
+- Pause the scrolling tech stack. Visitors who prefer reduced motion see the technologies as a static list.
+- Get in touch through the EmailJS contact form or the profile links.
 
 ## Run locally
 
-With Node.js and npm installed, run the following commands.
+The portfolio uses React, Vite, Tailwind CSS, Framer Motion, React Icons and EmailJS. With Node.js 22.12+ and npm installed, run these commands from the repository root.
 
-```sh
-git clone https://github.com/RasheedaIdusara/MyProtifilo.git
-cd MyProtifilo
+```bash
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. To check the production version locally, run the build and start the preview server.
+Open the local URL printed by Vite. To enable message delivery, create a `.env.local` file in the repository root with your EmailJS values.
 
-```sh
-npm run build
-npm run preview
+```dotenv
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
+
+The contact form sends `name`, `email`, `title` and `message` to the email template. Restart Vite after changing the environment file.
+
+## Update the portfolio
+
+| To update | Edit |
+| --- | --- |
+| Project descriptions, screenshots and repository links | `src/data/projects.js` |
+| Technologies in the scrolling list | `src/data/technologies.js` |
+| Education and practical experience | `src/data/journey.js` |
+| CV, contact details and social links | `src/data/contact.js` |
+
+Run `npm run lint` to check the code and `npm run build` to create the production site in `dist/`. Use `npm run preview` to preview that build locally.
