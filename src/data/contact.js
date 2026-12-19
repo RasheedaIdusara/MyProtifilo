@@ -8,5 +8,5 @@ export const contactInfo = {
   whatsapp: "https://wa.me/94788691081?text=Hello%20Rasheeda",
   resumeUrl: cv,
   location: "Sri Lanka",
-  availability: "Open to Internship Opportunities",
+  availability: "Open to Work Opportunities",
 };
